@@ -1,19 +1,14 @@
 package com.learn.JournalApp.Controller;
-
-
 import com.learn.JournalApp.Entity.JournalEntry;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 @RestController
 @RequestMapping("/journal")//helps add mapping to whole class
 public class JournalEntryController
 {
-
     private Map<Long,JournalEntry> journalEntries= new HashMap<>();
     @GetMapping
     public List<JournalEntry> getall()
@@ -31,7 +26,6 @@ public class JournalEntryController
     {
         return journalEntries.get(myId);
     }
-
     @DeleteMapping("id/{myId}")
     public JournalEntry DeleteJournalEntryById(@PathVariable Long myId)
     {
@@ -42,5 +36,4 @@ public class JournalEntryController
     {
        return journalEntries.put(myEntry.getId(),myEntry);
     }
-
 }
